@@ -1,5 +1,5 @@
 package org.example;
 
 public interface FonctionActivation {
-    double functionactivation(double s);
+    double activation(double s);
 }

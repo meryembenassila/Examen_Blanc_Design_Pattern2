@@ -70,5 +70,31 @@ public class Main {
         for (int i = 0; i < resultat.length; i++) {
             System.out.println("Neurone de sortie " + (i + 1) + " : " + resultat[i]);
         }
+
+
+        Neurone n1 = new Neurone();
+        System.out.println("****** Fonction D'activation Sigmoid *****");
+        n1.setFonctionActivation(new Sigmoid());
+        System.out.println( n1.getFonctionActivation().activation(13));
+        System.out.println("******* Fonction D'activation Relu ******");
+        n1.setFonctionActivation(new Relu());
+        System.out.println( n1.getFonctionActivation().activation(13));
+        System.out.println("******* Fonction D'activation Identité ******");
+        n1.setFonctionActivation(new Identite());
+        System.out.println( n1.getFonctionActivation().activation(13));
+
+
+        Neurone n2 = new Neurone();
+        ActivationAdapter activationAdapter = new ActivationAdapter();
+        activationAdapter.setAncienneActivation(new AncienneRelu());
+        n2.setFonctionActivation(activationAdapter);
+        System.out.println("******* Fonction D'activation Ancien RELU ******");
+        System.out.println( n2.getFonctionActivation().activation(13));
+
+
     }
+
+
+
+
 }

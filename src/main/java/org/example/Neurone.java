@@ -69,7 +69,7 @@ public class Neurone {
 
     // Calcul et stockage de la sortie du neurone
     public double sortie() {
-        this.data = fonctionActivation.functionactivation(calculatesommation());
+        this.data = fonctionActivation.activation(calculatesommation());
         return this.data;
     }
 }

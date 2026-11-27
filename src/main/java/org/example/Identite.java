@@ -2,7 +2,7 @@ package org.example;
 
 public class Identite implements FonctionActivation{
     @Override
-    public double functionactivation(double s) {
+    public double activation(double s) {
         return s;
     }
 }
