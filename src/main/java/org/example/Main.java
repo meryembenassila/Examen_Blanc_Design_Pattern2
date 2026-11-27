@@ -2,6 +2,7 @@ package org.example;
 
 
 import org.example.activation.*;
+import org.example.observer.Dashboard;
 
 public class Main {
 
@@ -94,7 +95,7 @@ public class Main {
         System.out.println( n2.getFonctionActivation().activation(13));
 
         //-------------------4/state pattern  ----------------------------------------
-        System.out.println("===== ETAT CONSTRUCTION =====");
+    /*    System.out.println("===== ETAT CONSTRUCTION =====");
         try {
             reseau.predict(new double[]{1.0, 0.5, 0.8});
         } catch (IllegalStateException e) {
@@ -119,6 +120,14 @@ public class Main {
                     "Neurone de sortie " + (i + 1) + " : " + resultat2[i]
             );
         }
+*/
+        //-------------------4/state observer  ----------------------------------------
+        Dashboard dashboard = new Dashboard();
+
+        reseau.addObserver(dashboard);
+
+        reseau.fit();
+        reseau.train();
 
 
 

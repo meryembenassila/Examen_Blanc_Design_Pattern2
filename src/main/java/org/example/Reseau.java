@@ -1,16 +1,19 @@
 package org.example;
 
+import org.example.observer.Observable;
+import org.example.observer.Observer;
 import org.example.state.EtatConstruction;
 import org.example.state.EtatReseau;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Reseau {
+public class Reseau implements Observable {
     private Couche coucheEntree ;
     private List<Couche> couchescachee;
     private Couche coucheSortie;
     private EtatReseau etat = new EtatConstruction();
+    private List<Observer> observers = new ArrayList<>();
 
     public Reseau() {
         this.coucheEntree = new Couche();
@@ -47,6 +50,7 @@ public class Reseau {
 
     public void setEtat(EtatReseau etat) {
         this.etat = etat;
+        notifyObservers();
     }
 
     public void fit() {
@@ -88,6 +92,23 @@ public class Reseau {
         sorties = coucheSortie.calculerSorties();
 
         return sorties;
+    }
+
+    @Override
+    public void addObserver(Observer observer) {
+        observers.add(observer);
+    }
+
+    @Override
+    public void removeObserver(Observer observer) {
+        observers.remove(observer);
+    }
+
+    @Override
+    public void notifyObservers() {
+        for (Observer observer : observers) {
+            observer.update(etat.getClass().getSimpleName());
+        }
     }
 }
 
