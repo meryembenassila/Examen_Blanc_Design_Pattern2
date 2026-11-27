@@ -1,9 +1,11 @@
 package org.example;
 
+import org.example.decorator.ICouche;
+
 import java.util.ArrayList;
 import java.util.List;
 
-public class Couche {
+public class Couche implements ICouche {
 
     private TypeCouche typeCouche;
     private List<Neurone> neurones = new ArrayList<>();

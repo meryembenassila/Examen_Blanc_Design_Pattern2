@@ -2,6 +2,9 @@ package org.example;
 
 
 import org.example.activation.*;
+import org.example.decorator.AffichageDecorator;
+import org.example.decorator.ICouche;
+import org.example.decorator.TimingDecorator;
 import org.example.observer.Dashboard;
 
 public class Main {
@@ -129,7 +132,15 @@ public class Main {
         reseau.fit();
         reseau.train();
 
+        //-------------------5/state decorateur  ----------------------------------------
 
+        ICouche couche = new Couche();
+
+        couche = new AffichageDecorator(couche);
+
+        couche = new TimingDecorator(couche);
+
+         couche.calculerSorties();
 
 
 
