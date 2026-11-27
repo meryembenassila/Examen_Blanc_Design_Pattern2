@@ -1,4 +1,4 @@
-package org.example;
+package org.example.activation;
 
 public class AncienneRelu implements  AncienneActivation {
     public double calculer(double x) {

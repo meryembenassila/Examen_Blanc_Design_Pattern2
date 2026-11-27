@@ -1,10 +1,12 @@
 package org.example;
 
 
+import org.example.activation.*;
+
 public class Main {
 
     public static void main(String[] args) {
-
+//-------------------1/modele----------------------------------------
         // 1.  réseau
         Reseau reseau = new Reseau();
 
@@ -60,7 +62,7 @@ public class Main {
         }
 
         // 7. Prédiction
-        double[] input = {1.0, 0.5, 0.8};
+     /*   double[] input = {1.0, 0.5, 0.8};
 
         double[] resultat = reseau.predict(input);
 
@@ -69,9 +71,9 @@ public class Main {
 
         for (int i = 0; i < resultat.length; i++) {
             System.out.println("Neurone de sortie " + (i + 1) + " : " + resultat[i]);
-        }
+        }*/
 
-
+//-------------------2/strategy pattern :activation ----------------------------------------
         Neurone n1 = new Neurone();
         System.out.println("****** Fonction D'activation Sigmoid *****");
         n1.setFonctionActivation(new Sigmoid());
@@ -83,13 +85,43 @@ public class Main {
         n1.setFonctionActivation(new Identite());
         System.out.println( n1.getFonctionActivation().activation(13));
 
-
+//-------------------3/adapter pattern :activation ----------------------------------------
         Neurone n2 = new Neurone();
         ActivationAdapter activationAdapter = new ActivationAdapter();
         activationAdapter.setAncienneActivation(new AncienneRelu());
         n2.setFonctionActivation(activationAdapter);
         System.out.println("******* Fonction D'activation Ancien RELU ******");
         System.out.println( n2.getFonctionActivation().activation(13));
+
+        //-------------------4/state pattern  ----------------------------------------
+        System.out.println("===== ETAT CONSTRUCTION =====");
+        try {
+            reseau.predict(new double[]{1.0, 0.5, 0.8});
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println("\n===== PASSAGE A TRAINING =====");
+        reseau.fit();
+
+        System.out.println("\n===== ENTRAINEMENT =====");
+        reseau.train();
+
+        System.out.println("\n===== ETAT TRAINED =====");
+
+        double[] input2 = {1.0, 0.5, 0.8};
+
+        double[] resultat2 = reseau.predict(input2);
+
+        System.out.println("Résultats de la prédiction :");
+        for (int i = 0; i < resultat2.length; i++) {
+            System.out.println(
+                    "Neurone de sortie " + (i + 1) + " : " + resultat2[i]
+            );
+        }
+
+
+
 
 
     }

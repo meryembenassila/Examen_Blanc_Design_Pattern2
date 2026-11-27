@@ -1,5 +1,8 @@
 package org.example;
 
+import org.example.state.EtatConstruction;
+import org.example.state.EtatReseau;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,12 +10,13 @@ public class Reseau {
     private Couche coucheEntree ;
     private List<Couche> couchescachee;
     private Couche coucheSortie;
+    private EtatReseau etat = new EtatConstruction();
 
     public Reseau() {
         this.coucheEntree = new Couche();
         this.coucheEntree.setTypeCouche(TypeCouche.ENTREE);
         this.coucheSortie = new Couche();
-        this.coucheEntree.setTypeCouche(TypeCouche.SORTIE);
+        this.coucheSortie.setTypeCouche(TypeCouche.SORTIE);
        this.couchescachee=new ArrayList<>();
     }
 
@@ -28,6 +32,7 @@ public class Reseau {
         return coucheSortie;
     }
 
+
     public void addcouchecachee(Couche couche){
         if(couche.getTypeCouche().equals(TypeCouche.CACHE)){
         couchescachee.add(couche);}
@@ -40,29 +45,51 @@ public class Reseau {
         couchescachee.remove(couche);
     }
 
+    public void setEtat(EtatReseau etat) {
+        this.etat = etat;
+    }
+
+    public void fit() {
+        etat.fit(this);
+    }
+
+    public void train() {
+        etat.train(this);
+    }
+
     public double[] predict(double[] input) {
+        return etat.predict(this, input);
+    }
+
+
+
+    public double[] calculerPrediction(double[] input) {
+
         if (input.length != coucheEntree.getNeurones().size()) {
-            throw new IllegalArgumentException("La taille du vecteur input est incorrecte");
+            throw new IllegalArgumentException(
+                    "La taille du vecteur input est incorrecte"
+            );
         }
+
 
         for (int i = 0; i < input.length; i++) {
             coucheEntree.getNeurones().get(i).setData(input[i]);
         }
 
-       // sortie de la couche entrée
+        // Sortie de la couche d'entrée
         double[] sorties = coucheEntree.calculerSorties();
 
-        // sortie des couches cachées
+        // Sorties des couches cachées
         for (Couche couche : couchescachee) {
             sorties = couche.calculerSorties();
         }
 
-        // sorties de la couche de sortie
+        // Sortie de la couche de sortie
         sorties = coucheSortie.calculerSorties();
-
 
         return sorties;
     }
-
-
 }
+
+
+

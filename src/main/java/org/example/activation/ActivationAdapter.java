@@ -1,6 +1,6 @@
-package org.example;
+package org.example.activation;
 
-public class ActivationAdapter implements FonctionActivation{
+public class ActivationAdapter implements FonctionActivation {
 
     private AncienneActivation ancienneActivation;
 

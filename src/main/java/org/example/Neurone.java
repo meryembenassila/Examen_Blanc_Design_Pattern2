@@ -1,5 +1,7 @@
 package org.example;
 
+import org.example.activation.FonctionActivation;
+
 import java.util.ArrayList;
 import java.util.List;
 
