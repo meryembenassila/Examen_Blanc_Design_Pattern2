@@ -1,17 +1,74 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+public class Main {
+
+    public static void main(String[] args) {
+
+        // 1.  réseau
+        Reseau reseau = new Reseau();
+
+        // 2. couche d'entrée (3 neurones)
+        for (int i = 0; i < 3; i++) {
+            Neurone n = new Neurone();
+            n.setFonctionActivation(new Identite());
+            n.setData(0);
+            reseau.getCoucheEntree().addneuronne(n);
+        }
+
+        // 3. couche cachée (5 neurones)
+        Couche cachee = new Couche();
+        cachee.setTypeCouche(TypeCouche.CACHE);
+
+        for (int i = 0; i < 5; i++) {
+            Neurone n = new Neurone();
+            n.setBias(0.1);
+            n.setFonctionActivation(new Sigmoid());
+            cachee.addneuronne(n);
+        }
+
+        reseau.addcouchecachee(cachee);
+
+        // 4. couche de sortie (2 neurones)
+        for (int i = 0; i < 2; i++) {
+            Neurone n = new Neurone();
+            n.setBias(0.1);
+            n.setFonctionActivation(new Sigmoid());
+            reseau.getCoucheSortie().addneuronne(n);
+        }
+
+        // 5. connexions entre entrée et couche cachée
+        for (Neurone source : reseau.getCoucheEntree().getNeurones()) {
+            for (Neurone destination : cachee.getNeurones()) {
+                Connexion c = new Connexion();
+                c.setNeuronesource(source);
+                c.setNeuronedestination(destination);
+                c.setPoids(0.5);
+                destination.addConnexion(c);
+            }
+        }
+
+        // 6. connexions entre couche cachée et sortie
+        for (Neurone source : cachee.getNeurones()) {
+            for (Neurone destination : reseau.getCoucheSortie().getNeurones()) {
+                Connexion c = new Connexion();
+                c.setNeuronesource(source);
+                c.setNeuronedestination(destination);
+                c.setPoids(0.4);
+                destination.addConnexion(c);
+            }
+        }
+
+        // 7. Prédiction
+        double[] input = {1.0, 0.5, 0.8};
+
+        double[] resultat = reseau.predict(input);
+
+
+        System.out.println("Résultats de la prédiction :");
+
+        for (int i = 0; i < resultat.length; i++) {
+            System.out.println("Neurone de sortie " + (i + 1) + " : " + resultat[i]);
         }
     }
 }
